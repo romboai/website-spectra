@@ -69,6 +69,10 @@
   if (window.spectraConsent === "accepted") loadPosthog();
 
   document.addEventListener("click", function (event) {
+    var appLink = event.target.closest('a[href*="app.spectra.rombo.ai"]');
+    if (appLink && typeof window.spectraReportSignupConversion === "function") {
+      window.spectraReportSignupConversion();
+    }
     var target = event.target.closest("[data-analytics]");
     if (!target) return;
     var extra = {};

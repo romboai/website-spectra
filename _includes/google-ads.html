@@ -1,0 +1,37 @@
+{% if site.google_ads_id and site.google_ads_id != "" and site.noindex != true %}
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id={{ site.google_ads_id }}"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('consent', 'default', {
+    'ad_storage': 'denied',
+    'ad_user_data': 'denied',
+    'ad_personalization': 'denied',
+    'analytics_storage': 'denied',
+    'wait_for_update': 500
+  });
+  try {
+    if (localStorage.getItem('spectra-consent') === 'accepted') {
+      gtag('consent', 'update', {
+        'ad_storage': 'granted',
+        'ad_user_data': 'granted',
+        'ad_personalization': 'granted',
+        'analytics_storage': 'granted'
+      });
+    }
+  } catch (e) {}
+  gtag('js', new Date());
+  gtag('config', '{{ site.google_ads_id }}');
+  {% if site.google_ads_signup_send_to and site.google_ads_signup_send_to != "" %}
+  window.spectraReportSignupConversion = function () {
+    gtag('event', 'conversion', {
+      'send_to': '{{ site.google_ads_signup_send_to }}',
+      'value': 1.0,
+      'currency': 'EUR',
+      'transport_type': 'beacon'
+    });
+  };
+  {% endif %}
+</script>
+{% endif %}
